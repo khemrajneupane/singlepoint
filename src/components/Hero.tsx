@@ -1,5 +1,6 @@
+import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
 import { company, hero } from "../components/Content";
-import Button from "./Button";
 
 const W = 440;
 const H = 300;
@@ -36,18 +37,19 @@ function Convergence() {
 export default function Hero() {
   const mailto = `mailto:${company.email}?subject=${encodeURIComponent(hero.cta.subject)}`;
   return (
-    <section
+    <Box
+      component="section"
       id="about"
       className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-12 px-6 pt-28 pb-16 md:grid-cols-[1.1fr_0.9fr] md:pt-32"
     >
-      <div>
-        <h1 className="mb-5 font-display text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[1.04] font-bold tracking-tight text-fjord">
+      <Box>
+        <Box component="h1" className="mb-5 font-display text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[1.04] font-bold tracking-tight text-fjord">
           {hero.headline}
-        </h1>
-        <p className="mb-8 max-w-[34rem] text-xl">{hero.intro}</p>
-        <Button href={mailto}>{hero.cta.label}</Button>
-      </div>
+        </Box>
+        <Box component="p" className="mb-8 max-w-[34rem] text-xl">{hero.intro}</Box>
+        <Button component="a" href={mailto} variant="contained" color="primary" size="large">{hero.cta.label}</Button>
+      </Box>
       <Convergence />
-    </section>
+    </Box>
   );
 }

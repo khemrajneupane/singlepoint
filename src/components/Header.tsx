@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
 import { company, hero } from "../components/Content";
-import Button from "./Button";
 
 export default function Header() {
   const [visible, setVisible] = useState(true);
@@ -54,57 +55,59 @@ export default function Header() {
   }, []);
 
   return (
-    <header
+    <Box
+      component="header"
       className={`fixed inset-x-0 top-0 z-50 border-b transition-transform duration-500 ease-in-out ${
         visible
           ? "translate-y-0 border-fjord/10 bg-birch/90 shadow-[0_8px_30px_rgba(20,48,74,0.08)] backdrop-blur-xl"
           : "-translate-y-full border-transparent"
       }`}
     >
-      <div className="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-4 px-6">
+      <Box className="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         <a
           href="/"
           aria-label={`${company.name} home`}
-          className="group inline-flex items-center gap-3 font-display text-[1.08rem] font-bold tracking-tight text-fjord no-underline"
+          className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-[0.8rem] font-bold tracking-tight text-fjord no-underline sm:gap-3 sm:text-[1.08rem]"
         >
           <span
-            className="relative flex size-9 items-center justify-center rounded-full border border-fjord/20"
+            className="relative flex size-8 items-center justify-center rounded-full border border-fjord/20 sm:size-9"
             aria-hidden="true"
           >
             <span className="size-3 rounded-full bg-lingon transition-transform group-hover:scale-75" />
           </span>
           {company.name}
         </a>
-        <nav aria-label="Primary navigation" className="flex items-center gap-5 sm:gap-7">
-          <a
-            href="#about"
-            className="hidden font-medium text-fjord hover:text-lingon md:inline"
-          >
+        <Box component="nav" aria-label="Primary navigation" className="flex shrink-0 items-center gap-2 sm:gap-7">
+          <Box component="a" href="#about" className="hidden font-medium text-fjord no-underline hover:text-lingon md:inline">
             About
-          </a>
-          <a
-            href="#services"
-            className="hidden font-medium text-fjord hover:text-lingon md:inline"
-          >
+          </Box>
+          <Box component="a" href="#services" className="hidden font-medium text-fjord no-underline hover:text-lingon md:inline">
             Services
-          </a>
-          <a
-            href="#method"
-            className="hidden font-medium text-fjord hover:text-lingon sm:inline"
-          >
+          </Box>
+          <Box component="a" href="#method" className="hidden font-medium text-fjord no-underline hover:text-lingon sm:inline">
             How we work
-          </a>
-          <a
-            href="#packages"
-            className="hidden font-medium text-fjord hover:text-lingon lg:inline"
-          >
+          </Box>
+          <Box component="a" href="#packages" className="hidden font-medium text-fjord no-underline hover:text-lingon lg:inline">
             Packages
-          </a>
-          <Button href={mailto} small>
+          </Box>
+          <Button
+            component="a"
+            href={mailto}
+            size="small"
+            variant="contained"
+            color="primary"
+            sx={{
+              flexShrink: 0,
+              whiteSpace: "nowrap",
+              px: { xs: 0.75, sm: 1.5 },
+              py: { xs: 0.75, sm: 0.5 },
+              fontSize: { xs: "0.65rem", sm: "0.8125rem" },
+            }}
+          >
             {hero.cta.label}
           </Button>
-        </nav>
-      </div>
-    </header>
+        </Box>
+      </Box>
+    </Box>
   );
 }
